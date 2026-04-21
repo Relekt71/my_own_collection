@@ -1,0 +1,14 @@
+---
+- name: Playbook to use file_creator_role
+  hosts: localhost
+  gather_facts: no
+  
+  roles:
+    - role: file_creator_role
+      vars:
+        file_path: "/tmp/from_role_playbook.txt"
+        file_content: |
+          This file was created by file_creator_role
+          Used from playbook: use_role_playbook.yml
+          Collection: my_own_namespace.yandex_cloud_elk
+        debug_enabled: true
